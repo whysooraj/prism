@@ -1,147 +1,103 @@
-# Prism Design System Specification (`DESIGN.md`)
+# Design System: Prism
 
-## 1. Visual Identity & Design Philosophy
+## 1. Visual Theme & Atmosphere
 
-Prism is an infrastructure-grade MCP server and verification engine engineered for AI coding agents. The design language directly reflects its architectural role:
+**Prism** is an infrastructure-grade MCP server and verification engine engineered for AI coding agents. The design embodies optical laboratory precision, structural transparency, and exact measurement physics.
 
-- **Optical Refraction**: Drawing inspiration from classical optics—where white light is decomposed deterministically into pure spectral wavelengths without distortion. Visual indicators leverage restrained chromatic dispersion (subtle refraction lines) to denote boundaries, precision layers, and inspection states.
-- **Precise Measurement Instrument**: UI surfaces resemble high-precision laboratory and telemetry instruments. Layouts emphasize exact numbers, tabular figures, deterministic bounding geometries, and unambiguous hierarchy over ornamental decoration.
-- **Deep Neutral Base**: A zero-distraction foundation anchored in obsidian (`#09090b`) and deep zinc tones (`#0f0f12`, `#16161a`), providing contrast and reading comfort for sustained technical analysis.
-- **Monochrome Hairline Borders**: 1px crisp, non-blurry borders (`#1f1f24`, `#27272a`) defining structural containment without card clutter or excessive elevation drop-shadows.
-- **Restrained Electric Accent**: Controlled application of optical blue (`#3b82f6` / `#60a5fa`) and spectral accents (violet `#8b5cf6`, emerald `#10b981`, amber `#f59e0b`, rose `#f43f5e`) reserved exclusively for semantic statuses, active selections, and telemetry cues.
-- **Mathematical Precision**: Explicit 8pt/4pt modular grids, monospaced data alignment, tabular numerals (`font-variant-numeric: tabular-nums`), and strict layout boundaries.
+- **Atmosphere Spectrum**:
+  - **Density**: `8 / 10` (Cockpit Dense — precise telemetry readouts, box-model diagnostic overlays, AST node relationship matrices).
+  - **Variance**: `7 / 10` (Offset Asymmetric — dual-pane inspection view, interactive live web preview stage, tabular telemetry streams).
+  - **Motion**: `6 / 10` (Fluid CSS & Spring Dynamics — mechanical tab shifts, refraction dispersion transitions, zero geometry animation).
+- **Core Philosophy**: Optical refraction as structural language. Subtle, razor-sharp 1px chromatic dispersion hairlines separate inspection layers without heavy drop shadows or decorative gradients.
 
----
+## 2. Color Palette & Roles
 
-## 2. Design Tokens
+Deep neutral base anchored in Obsidian (`#09090B`) and Zinc tones, paired with a singular Electric Blue accent (`#3B82F6`) and restrained spectral indicators for AST nodes and box-model dimensions. Pure black (`#000000`), purple neon orbs, and multi-layer frosted glass are strictly banned.
 
-### 2.1 Color System
+### Base & Surfaces
+- **Obsidian Canvas** (`#09090B`) — Base viewport background (never `#000000`).
+- **Surface Dark** (`#0F0F12`) — Primary card, container, and workbench canvas.
+- **Surface Elevated** (`#16161A`) — Inspection toolbars, headers, and active state panels.
+- **Surface Subtle** (`#1C1C22`) — Tab wells, code containers, and telemetry strips.
+- **Overlay Backdrop** (`rgba(9, 9, 11, 0.85)`) — Dialog and modal backdrops with high opacity.
 
-#### Base & Surface Palette
-| Token | Hex / Value | Description / Usage |
-|---|---|---|
-| `--bg-canvas` | `#09090b` | Base canvas background |
-| `--bg-surface` | `#0f0f12` | Primary container & card background |
-| `--bg-surface-elevated` | `#16161a` | Elevated surface (headers, tables, active states) |
-| `--bg-surface-subtle` | `#1c1c22` | Subtle secondary container background |
-| `--bg-overlay` | `rgba(9, 9, 11, 0.85)` | Modal / overlay backdrop with high opacity |
+### Hairline Borders & Rules
+- **Subtle Hairline** (`#1F1F24`) — `1px` crisp structural boundary and section dividers.
+- **Medium Border** (`#27272A`) — Default interactive component border.
+- **Prominent Border** (`#3F3F46`) — Hover and emphasized container boundary.
+- **Focus Ring** (`rgba(59, 130, 246, 0.6)`) — High-contrast keyboard accessibility outline.
 
-#### Hairline Borders & Rules
-| Token | Hex / Value | Description / Usage |
-|---|---|---|
-| `--border-subtle` | `#1f1f24` | 1px hairline structural boundary & section borders |
-| `--border-medium` | `#27272a` | Interactive default border & divider |
-| `--border-prominent` | `#3f3f46` | Hover & emphasized container borders |
-| `--border-focus` | `rgba(59, 130, 246, 0.6)` | Keyboard focus ring & target selection |
+### Typography Contrast
+- **Primary Ink** (`#F4F4F6`) — Display headlines, telemetry metrics, and active labels.
+- **Secondary Slate** (`#A1A1AA`) — Explanatory copy, documentation, and property descriptions.
+- **Muted Steel** (`#71717A`) — Metadata keys, line numbers, and telemetry units.
+- **Disabled Text** (`#52525B`) — Inactive states and placeholder prompts.
 
-#### Typography & Content Neutral Contrast
-| Token | Hex / Value | Description / Usage |
-|---|---|---|
-| `--text-primary` | `#f4f4f6` | Primary headings, prominent values, active copy |
-| `--text-secondary` | `#a1a1aa` | Body copy, descriptions, secondary labels |
-| `--text-tertiary` | `#71717a` | Metadata labels, telemetry keys |
-| `--text-muted` | `#52525b` | Disabled labels, subtle prompts |
-| `--text-inverse` | `#09090b` | Inverted text on vibrant accent surfaces |
+### Optical Brand Accents & Spectral Dispersion
+- **Prism Electric Blue** (`#3B82F6`) — Primary action, focus outlines, and active state (HSL `217 91% 60%`).
+- **Prism Blue Hover** (`#2563EB`) — Interactive hover state.
+- **Prism Blue Dim** (`rgba(59, 130, 246, 0.12)`) — Active pill background.
+- **Spectral Violet** (`#8B5CF6`) — AST function / symbol nodes (`rgba(139, 92, 246, 0.12)` background).
+- **Spectral Emerald** (`#10B981`) — Verified WCAG AAA, zero drift state (`rgba(16, 185, 129, 0.12)` background).
+- **Spectral Amber** (`#F59E0B`) — Box-model margin indicator, warning threshold (`rgba(245, 158, 11, 0.12)` background).
+- **Spectral Rose** (`#F43F5E`) — Critical regression, layout mismatch (`rgba(244, 63, 94, 0.12)` background).
+- **Refraction Hairline Line**:
+  `linear-gradient(90deg, #3B82F6 0%, #8B5CF6 50%, #10B981 100%)` (rendered as a `1px` absolute line via `.hairline-border-top` / `.hairline-top::before`).
 
-#### Optical Brand Accents & Spectral Dispersion
-| Token | Hex / Value | Usage |
-|---|---|---|
-| `--prism-blue` | `#3b82f6` | Primary action, focus outlines, brand mark |
-| `--prism-blue-hover` | `#2563eb` | Primary action hover |
-| `--prism-blue-light` | `#60a5fa` | Eyebrow badges, active target highlights |
-| `--prism-blue-dim` | `rgba(59, 130, 246, 0.12)` | Tinted accent badge & table background |
-| `--prism-blue-border`| `rgba(59, 130, 246, 0.35)` | Accent border |
-| `--prism-violet` | `#8b5cf6` | AST function nodes, secondary refraction line |
-| `--prism-violet-dim`| `rgba(139, 92, 246, 0.12)` | AST function badge background |
-| `--prism-emerald` | `#10b981` | Success state, verified WCAG AAA, zero drift |
-| `--prism-emerald-dim`| `rgba(16, 185, 129, 0.12)` | Success badge background |
-| `--prism-amber` | `#f59e0b` | Margin box-model marker, warnings |
-| `--prism-amber-dim` | `rgba(245, 158, 11, 0.12)` | Warning badge background |
-| `--prism-rose` | `#f43f5e` | Critical errors, layout regression flags |
-| `--prism-rose-dim` | `rgba(244, 63, 94, 0.12)` | Danger badge background |
+## 3. Typography Rules
 
-#### Optical Refraction Gradients
-- **Hairline Refraction Rule**:
-  `--prism-refraction-line`: `linear-gradient(90deg, #3b82f6 0%, #8b5cf6 50%, #10b981 100%)`
-  *(Applied as a 1px absolute hairline via `.hairline-border-top` / `.hairline-top::before`)*
-- **Refraction Surface Tint**:
-  `--prism-gradient-subtle`: `linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(139, 92, 246, 0.04) 50%, transparent 100%)`
+- **Display**: `Plus Jakarta Sans` — Tight tracking (`-0.03em` for H1, `-0.02em` for H2), weights 600–700, fluid scale via `clamp()`.
+- **Body**: `Plus Jakarta Sans` — Relaxed leading (`1.6`), max line length `65ch`. Minimum body `15px` (`0.9375rem`), metadata `13.5px`.
+- **Mono**: `JetBrains Mono` — AST node identifiers, CSS selector tokens, box-model coordinates, JSON responses, and telemetry values with `font-variant-numeric: tabular-nums`.
+- **Banned**: `Inter`, generic serif typefaces (`Times New Roman`, `Georgia`, `Garamond`), serif headings in developer tools, heavy gradient text fills.
 
----
+## 4. Hero Section Architecture
 
-### 2.2 Typography Scale & Font Families
+- **Asymmetric Split**: Left side (5 columns) presents the razor-sharp value proposition, verified runtime facts, and a single copyable installation snippet (`npx prism-mcp`). Right side (7 columns) embeds the interactive live AST & Box-Model Refraction Inspector.
+- **Inline Image Typography**: A compact type-height triangular refraction prism glyph is embedded directly inline with the headline text, uniting the brand mark with the typographic flow.
+- **CTA Restraint**: Exactly one primary CTA (`Install MCP Server`). No secondary "Learn more" buttons, no bouncing chevrons, no filler scroll prompts.
+- **Zero Overlap**: Content and telemetry readouts never overlap text or interface frames.
 
-#### Font Families
-- **Sans (Interface & Headings)**:
-  `--font-sans`: `'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif`
-- **Monospace (Code, Telemetry, Numbers)**:
-  `--font-mono`: `'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace`
+## 5. Component Stylings
 
-#### Type Scale
-| Token | Rem | Px Equiv | Line Height | Letter Spacing |
-|---|---|---|---|---|
-| `--text-xs` | `0.75rem` | 12px | 1.4 | `0.04em` / `var(--tracking-wide)` |
-| `--text-sm` | `0.84375rem` | 13.5px | 1.5 | `var(--tracking-mono)` on code |
-| `--text-base` | `0.9375rem` | 15px | 1.6 | `var(--tracking-normal)` |
-| `--text-lg` | `1.0625rem` | 17px | 1.4 | `var(--tracking-tight)` |
-| `--text-xl` | `1.25rem` | 20px | 1.3 | `var(--tracking-tight)` |
-| `--text-2xl` | `1.5rem` | 24px | 1.25 | `var(--tracking-tight)` |
-| `--text-3xl` | `2.0rem` | 32px | 1.2 | `var(--tracking-tight)` |
-| `--text-4xl` | `2.5rem` | 40px | 1.15 | `var(--tracking-tight)` |
-| `--text-5xl` | `3.25rem` | 52px | 1.1 | `var(--tracking-tighter)` |
-| `--text-6xl` | `4.0rem` | 64px | 1.05 | `var(--tracking-tighter)` |
+- **Buttons**:
+  - Primary: Solid Prism Blue (`#3B82F6`) with white text, `6px` corner radius, `44px` minimum tap height, tactile `translateY(1px)` active press, zero outer glow.
+  - Secondary: Surface Elevated (`#16161A`) with `1px solid var(--border-medium)` border, hover border `#3F3F46`, tactile active feedback.
+- **Telemetry Rows**:
+  - Key-value tabular format replacing floating pill cards: left-aligned Muted Steel label, right-aligned high-contrast monospaced tabular value.
+- **Interactive Refraction Workbench**:
+  - Live inspection viewport displaying interactive DOM element selection, live box-model breakdown (margin, border, padding, content in semantic spectral colors), and AST symbol trace tree.
+- **Focus Indicators**:
+  - High-contrast `2px solid var(--prism-blue)` outline with `2px` offset on all keyboard-navigable elements (`:focus-visible`).
+- **States**:
+  - Loading: Skeletal pulse matching component layout.
+  - Empty: Structured telemetry guide on connecting target repositories or websites.
 
----
+## 6. Layout Principles
 
-### 2.3 Modular Spacing & Grid
+- **Grid Architecture**: Strict CSS Grid layout structure; no Flexbox percentage calculations or `calc()` hacks.
+- **Container Max-Width**: `1280px` maximum width with responsive side padding `clamp(1.25rem, 4vw, 3rem)`.
+- **Vertical Rhythm**: Modular spacing `clamp(3.5rem, 7vw, 6rem)` with `1px` refraction boundary lines between major sections.
+- **Asymmetric Layouts**: Banned 3-equal-card rows. Employ 2-column comparative stages, full-width diagnostic tables, and asymmetric inspection panes.
+- **Mobile Collapsibility (`< 768px`)**: Single-column vertical stacking, `44px` minimum touch targets, code and telemetry table scroll isolated horizontally without viewport bleed.
 
-Built upon a strict 8px grid with 4px half-step for micro-alignment:
+## 7. Motion & Interaction
 
-| Token | Value | Token | Value |
-|---|---|---|---|
-| `--space-1` | 4px | `--space-10` | 40px |
-| `--space-2` | 8px | `--space-12` | 48px |
-| `--space-3` | 12px | `--space-16` | 64px |
-| `--space-4` | 16px | `--space-20` | 80px |
-| `--space-5` | 20px | `--space-24` | 96px |
-| `--space-6` | 24px | `--space-32` | 128px |
-| `--space-8` | 32px | | |
+- **Spring Transitions**: `cubic-bezier(0.22, 1, 0.36, 1)` (spring `stiffness: 100, damping: 20`), duration `200ms–350ms`. Linear transitions are forbidden.
+- **Transform / Opacity Only**: GPU-accelerated properties strictly animated (`transform`, `opacity`). Never animate layout dimensions (`width`, `height`, `padding`).
+- **Spectral Refraction Reveal**: Staggered upward entrance (`translateY(8px)` -> `0`, `opacity: 0` -> `1`) on scroll entry via `IntersectionObserver`.
+- **Reduced Motion**: All animations automatically disabled under `@media (prefers-reduced-motion: reduce)`.
 
----
+## 8. Anti-Patterns (Banned)
 
-### 2.4 Border Radii & Hairline Rules
-
-- `--radius-xs`: `3px` *(badges, telemetry tags, micro-buttons)*
-- `--radius-sm`: `6px` *(buttons, input fields)*
-- `--radius-md`: `8px` *(cards, comparison table containers, CLI blocks)*
-- `--radius-lg`: `12px` *(workbench viewport)*
-- `--radius-xl`: `16px` *(dialog / floating sheets)*
-- `--radius-pill`: `9999px` *(status pills, agent ecosystem badges)*
-
-#### Hairline Rules Specification
-- **1px Crisp Dividers**: Standard border thickness is strictly `1px solid var(--border-subtle)` to avoid fuzzy anti-aliasing.
-- **Top Refraction Hairline**:
-  ```css
-  .hairline-border-top,
-  .hairline-top::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: var(--prism-refraction-line);
-    opacity: 0.8;
-    pointer-events: none;
-  }
-  ```
-
----
-
-## 3. Anti-Slop Audit Principles
-
-1. **No Gratuitous Glassmorphism**: Blurred translucent backgrounds are strictly restricted to the sticky navigation bar (`rgba(9, 9, 11, 0.8)` with `backdrop-filter: blur(12px)`) for content legibility during scroll. No multi-layer nested frosted glass.
-2. **No Neon Rainbow Gradients**: Vibrant linear gradients across content surfaces are prohibited. All background containers use opaque or subtle monochrome foundations (`--bg-canvas`, `--bg-surface`).
-3. **No Card-Soup Overkill**: Cards are structured around content necessity. Telemetry values sit in compact key-value tabular rows (`.telemetry-row`), avoiding individual floating pill cards for every metric.
-4. **Accessible Focus Rings**: All interactive elements (`.btn`, `.nav-link`, `.cli-copy-btn`, `.workbench-tab`) provide explicit, high-contrast `:focus-visible` outlines (`2px solid var(--prism-blue)` with offset).
-5. **Deterministic Contrast**: WCAG 2.1 AA/AAA contrast adherence across all body and telemetry text. Tabular numerals enabled for drift-free metric comparison.
+- No emojis anywhere in the interface or documentation.
+- No `Inter` or generic serif fonts.
+- No pure black (`#000000`).
+- No neon drop shadows or multi-layer frosted glassmorphism.
+- No 3-column equal card layouts ("card soup").
+- No generic AI placeholder names (`John Doe`, `Acme`).
+- No fabricated telemetry benchmarks or invented user testimonials.
+- No `LABEL // YEAR` decorative formatting.
+- No AI marketing cliches ("Seamless", "Next-Gen", "Elevate", "Supercharge").
+- No filler prompts ("Scroll down", "Swipe to explore").
+- No custom mouse cursors.
