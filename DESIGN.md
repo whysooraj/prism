@@ -5,9 +5,10 @@
 **Prism** is an infrastructure-grade MCP server and verification engine engineered for AI coding agents. The design embodies optical laboratory precision, structural transparency, and exact measurement physics.
 
 - **Atmosphere Spectrum**:
+  - **Creativity**: `9 / 10` (High Agency — bespoke optical refraction hairline dispersion, zero template cliches, diagnostic telemetry layout).
+  - **Variance**: `8 / 10` (Offset Asymmetric — dual-pane inspection view, interactive live web preview stage, tabular telemetry streams).
+  - **Motion**: `7 / 10` (Fluid CSS & Spring Dynamics — spectral refraction reveals, mechanical tab shifts, zero geometry animation).
   - **Density**: `8 / 10` (Cockpit Dense — precise telemetry readouts, box-model diagnostic overlays, AST node relationship matrices).
-  - **Variance**: `7 / 10` (Offset Asymmetric — dual-pane inspection view, interactive live web preview stage, tabular telemetry streams).
-  - **Motion**: `6 / 10` (Fluid CSS & Spring Dynamics — mechanical tab shifts, refraction dispersion transitions, zero geometry animation).
 - **Core Philosophy**: Optical refraction as structural language. Subtle, razor-sharp 1px chromatic dispersion hairlines separate inspection layers without heavy drop shadows or decorative gradients.
 
 ## 2. Color Palette & Roles
