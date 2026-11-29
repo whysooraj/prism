@@ -259,7 +259,9 @@ p {
 }
 
 /* Refraction hairline at top of hero/sections */
-.hairline-border-top {
+.hairline-border-top,
+.hairline-top::before {
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -267,6 +269,7 @@ p {
   height: 1px;
   background: var(--prism-refraction-line);
   opacity: 0.8;
+  pointer-events: none;
 }
 
 .section-header {
@@ -368,10 +371,18 @@ p {
   color: var(--text-secondary);
   font-weight: 500;
   transition: color 0.15s ease;
+  border-radius: var(--radius-xs);
+  outline: none;
 }
 
 .nav-link:hover {
   color: var(--text-primary);
+}
+
+.nav-link:focus-visible {
+  color: var(--text-primary);
+  outline: 2px solid var(--prism-blue);
+  outline-offset: 2px;
 }
 
 .nav-cta-group {
@@ -396,6 +407,16 @@ p {
   transition: all 0.15s ease;
   white-space: nowrap;
   user-select: none;
+  outline: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--prism-blue);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(1px);
 }
 
 .btn-primary {
@@ -517,11 +538,18 @@ p {
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface-subtle);
   transition: all 0.15s ease;
+  outline: none;
 }
 
 .cli-copy-btn:hover {
   color: var(--text-primary);
   border-color: var(--border-medium);
+}
+
+.cli-copy-btn:focus-visible {
+  color: var(--text-primary);
+  outline: 2px solid var(--prism-blue);
+  outline-offset: 1px;
 }
 
 /* --------------------------------------------------------------------------
@@ -604,6 +632,13 @@ p {
   color: var(--text-secondary);
   border: 1px solid transparent;
   transition: all 0.15s ease;
+  outline: none;
+}
+
+.workbench-tab:focus-visible {
+  color: var(--text-primary);
+  outline: 2px solid var(--prism-blue);
+  outline-offset: 1px;
 }
 
 .workbench-tab.active {
