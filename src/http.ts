@@ -2,7 +2,8 @@
 import * as http from 'node:http';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import * as crypto from 'node:crypto';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { inspectWebsite, inspectPage } from './web/page-inspector.js';
 import { verifyChange } from './web/change-verifier.js';
 import { indexRepository, getActiveIndex } from './repo/repo-inspector.js';
@@ -86,21 +87,37 @@ function getCorsHeaders(req: http.IncomingMessage): Record<string, string> {
   return headers;
 }
 
+function isLoopbackAddress(remoteAddress: string | undefined): boolean {
+  if (!remoteAddress) return false;
+  return (
+    remoteAddress === '127.0.0.1' ||
+    remoteAddress === '::1' ||
+    remoteAddress === '::ffff:127.0.0.1'
+  );
+}
+
+function timingSafeEqualString(a: string, b: string): boolean {
+  const ab = Buffer.from(a);
+  const bb = Buffer.from(b);
+  if (ab.length !== bb.length) return false;
+  return crypto.timingSafeEqual(ab, bb);
+}
+
 function validateAuth(req: http.IncomingMessage): boolean {
   const apiKey = process.env.PRISM_API_KEY;
   if (!apiKey) {
-    // If no API key configured, default to allowing local requests
-    return true;
+    // Fail closed for non-loopback callers when no API key is configured
+    return isLoopbackAddress(req.socket.remoteAddress);
   }
 
   const authHeader = req.headers['authorization'];
   if (authHeader && authHeader.startsWith('Bearer ')) {
     const token = authHeader.slice(7).trim();
-    if (token === apiKey) return true;
+    if (timingSafeEqualString(token, apiKey)) return true;
   }
 
   const customKey = req.headers['x-api-key'];
-  if (typeof customKey === 'string' && customKey.trim() === apiKey) {
+  if (typeof customKey === 'string' && timingSafeEqualString(customKey.trim(), apiKey)) {
     return true;
   }
 
@@ -463,11 +480,16 @@ export function createHttpServer(): http.Server {
   return server;
 }
 
-if (process.argv[1] && process.argv[1].endsWith('http.js')) {
+const isEntrypoint = Boolean(
+  process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+);
+
+if (isEntrypoint) {
+  const host = process.env.HOST || (process.env.PRISM_API_KEY ? '0.0.0.0' : '127.0.0.1');
   const server = createHttpServer();
-  server.listen(PORT, () => {
-    console.log(`[prism] HTTP & ChatGPT Action server listening on http://localhost:${PORT}`);
-    console.log(`[prism] OpenAPI Schema available at http://localhost:${PORT}/openapi.json`);
+  server.listen(PORT, host, () => {
+    console.log(`[prism] HTTP & ChatGPT Action server listening on http://${host}:${PORT}`);
+    console.log(`[prism] OpenAPI Schema available at http://${host}:${PORT}/openapi.json`);
   });
 
   process.on('SIGINT', async () => {

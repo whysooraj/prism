@@ -11,6 +11,10 @@ const CHROME_PATHS = [
 ];
 
 function findBrowserPath(): string {
+  const envChrome = process.env.CHROME_PATH;
+  if (envChrome && fs.existsSync(envChrome)) {
+    return envChrome;
+  }
   for (const path of CHROME_PATHS) {
     if (fs.existsSync(path)) {
       return path;

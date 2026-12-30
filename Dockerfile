@@ -1,3 +1,13 @@
+FROM node:22-bookworm-slim AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+
+COPY . .
+RUN npm run build
+
 FROM node:22-bookworm-slim
 
 # Install Chromium and git dependencies
@@ -16,8 +26,9 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev
 
-COPY . .
-RUN npm run build
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/openapi.json ./openapi.json
+COPY --from=builder /app/.well-known ./.well-known
 
 EXPOSE 3000
 
